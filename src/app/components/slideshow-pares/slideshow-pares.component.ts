@@ -1,11 +1,12 @@
 import { ModalController} from '@ionic/angular';
 import { CommonModule } from '@angular/common';
 import { CUSTOM_ELEMENTS_SCHEMA, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { PipesModule } from 'src/app/pipes/pipes-module';
 import { Pelicula } from 'src/app/interfaces/interfaces';
 import { addIcons } from 'ionicons';
 import { add } from 'ionicons/icons';
 import { DetalleComponent } from '../detalle/detalle.component';
+import { ImagenPipe } from 'src/app/pipes/imagen-pipe';
+import { ParesPipe } from 'src/app/pipes/pares-pipe';
 
 
 
@@ -14,7 +15,7 @@ import { DetalleComponent } from '../detalle/detalle.component';
   templateUrl: './slideshow-pares.component.html',
   styleUrls: ['./slideshow-pares.component.scss'],
   standalone: true,
-  imports: [CommonModule, PipesModule],
+  imports: [CommonModule, ImagenPipe, ParesPipe],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class SlideshowParesComponent  implements OnInit {

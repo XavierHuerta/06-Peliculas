@@ -2,7 +2,7 @@ import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
   name: 'pares',
-  standalone: false
+  standalone: true
 })
 export class ParesPipe implements PipeTransform {
 

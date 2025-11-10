@@ -6,7 +6,7 @@ const URL = environment.imgPath;
 
 @Pipe({
   name: 'imagen',
-  standalone: false
+  standalone: true
 })
 export class ImagenPipe implements PipeTransform {
 

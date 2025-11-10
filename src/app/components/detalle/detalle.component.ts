@@ -2,18 +2,18 @@ import { Movies } from './../../services/movies';
 import { CUSTOM_ELEMENTS_SCHEMA, Component, Input, OnInit } from '@angular/core';
 import { Cast, PeliculaDetalle } from 'src/app/interfaces/interfaces';
 import { ModalController } from "@ionic/angular";
-import { PipesModule } from 'src/app/pipes/pipes-module';
 import { addIcons } from 'ionicons';
 import { thumbsUp, contract, arrowBack, starOutline, star } from 'ionicons/icons';
 import { SlicePipe, CommonModule } from '@angular/common';
 import { DataLocal } from 'src/app/services/data-local';
+import { ImagenPipe } from 'src/app/pipes/imagen-pipe';
 
 
 @Component({
   selector: 'app-detalle',
   templateUrl: './detalle.component.html',
   styleUrls: ['./detalle.component.scss'],
-  imports: [ PipesModule, SlicePipe, CommonModule],
+  imports: [ ImagenPipe, SlicePipe, CommonModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class DetalleComponent  implements OnInit {

@@ -22,9 +22,10 @@ import {
   ModalController } from '@ionic/angular/standalone';
 import { Movies } from '../services/movies';
 import { Pelicula } from '../interfaces/interfaces';
-import { PipesModule } from '../pipes/pipes-module';
+
 
 import { DetalleComponent } from '../components/detalle/detalle.component';
+import { ImagenPipe } from '../pipes/imagen-pipe';
 
 
 @Component({
@@ -46,7 +47,7 @@ import { DetalleComponent } from '../components/detalle/detalle.component';
     IonGrid,
     IonRow,
     IonCard,
-    PipesModule,
+    ImagenPipe,
     IonCardHeader,
     IonCardSubtitle,
     IonCardContent,

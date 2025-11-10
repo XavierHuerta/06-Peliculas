@@ -10,8 +10,9 @@ import { provideHttpClient } from '@angular/common/http';
 
 import { register } from 'swiper/element/bundle';
 
-import { importProvidersFrom } from '@angular/core';
+import { importProvidersFrom, isDevMode } from '@angular/core';
 import { IonicStorageModule} from '@ionic/storage-angular';
+import { provideServiceWorker } from '@angular/service-worker';
 
 // register Swiper
 register();
@@ -26,6 +27,9 @@ bootstrapApplication(AppComponent, {
     provideIonicAngular({}),
     provideRouter(routes),
     provideHttpClient(),
-    importProvidersFrom(IonicStorageModule.forRoot())
+    importProvidersFrom(IonicStorageModule.forRoot()), provideServiceWorker('ngsw-worker.js', {
+            enabled: !isDevMode(),
+            registrationStrategy: 'registerWhenStable:30000'
+          })
   ],
 });
