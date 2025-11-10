@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { CreditosDetalles, Pelicula, PeliculaDetalle, RespuestaTMDB } from '../interfaces/interfaces';
+import { CreditosDetalles, Genre, Pelicula, PeliculaDetalle, RespuestaTMDB } from '../interfaces/interfaces';
 import { environment } from 'src/environments/environment';
 
 const URL = environment.url;
@@ -14,6 +14,8 @@ const include_image_languaje = 'es';
 })
 export class Movies {
   private popularesPage = 0;
+  generos: Genre[] = [];
+
 
 
   constructor(private http: HttpClient) {
@@ -66,4 +68,17 @@ export class Movies {
     return this.ejecutarQuery<RespuestaTMDB>(`/search/movie?query=${texto}`);
   }
 
+  cargarGeneros(): Promise<Genre[]>{
+
+    return new Promise(resolve => {
+
+      this.ejecutarQuery<any>(`/genre/movie/list?a=1`)
+      .subscribe(resp => {
+        this.generos = resp['genres'];
+        console.log(this.generos);
+        resolve(this.generos);
+      });
+
+    });
+  }
 }
